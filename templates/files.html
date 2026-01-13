@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ファイル一覧</title>
+</head>
+<body>
+    <h1> {{ folder_path }} のファイル一覧</h1>
+
+    {% if files %}
+        <ul>
+        {% for f in files %}
+            <li>
+                <a href="/view?folder={{ folder_path }}&path={{ f | urlencode }}">
+                    {{ f }}
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>ファイルが見つかりません。</p>
+    {% endif %}
+
+    <a href="/">戻る</a>
+</body>
+</html>
+

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>上位互換エクスプローラー β</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    color: #fff;
+    background: radial-gradient(ellipse at top left, #121212, #0d0d0d);
+    overflow: hidden;
+}
+
+/* 背景の動くグラデーション */
+body::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg at 50% 50%, #e82127, #111, #333, #111, #e82127);
+    animation: spin 20s linear infinite;
+    filter: blur(120px) brightness(0.5);
+    z-index: 0;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    background: linear-gradient(90deg, #fff, #e2e2e2, #e82127);
+    background-clip: text;
+    -webkit-background-clip: text;  /* Chrome / Safari */
+    color: transparent;
+    -webkit-text-fill-color: transparent; /* Safariで必要 */
+    font-size: 2.8em;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: #ccc;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    letter-spacing: 0.4px;
+}
+
+/* ボタンデザイン */
+button {
+    position: relative;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 50px;
+    margin: 10px;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, #da2228, #a00);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(232, 33, 39, 0.35);
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(232, 33, 39, 0.55);
+}
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+    transition: 0.4s;
+}
+button:hover::before {
+    left: 100%;
+}
+
+/* フッター */
+footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+}
+</style>
+</head>
+<body>
+<div class="main">
+    <h1>上位互換エクスプローラー β</h1>
+    <p>美しく、静かで、効率的なファイル体験。</p>
+
+    <form action="/search" method="get" style="display:inline;">
+        <button type="submit">ファイルの詳細検索</button>
+    </form>
+
+    <form action="/extension_sort" method="get" style="display:inline;">
+        <button type="submit">拡張子でフォルダーを作成</button>
+    </form>
+
+    <form action="/mkdir_kamoku" method="get" style="display:inline;">
+        <button type="submit">科目フォルダをまとめて作成</button>
+    </form>
+
+</div>
+
+<footer>© 2025 Smart Explorer Project</footer>
+</body>
+</html>
+
