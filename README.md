@@ -1,13 +1,13 @@
 ローカルPC上のファイル整理・全文検索を目的とした  
 学生向けユーティリティツールみたいなもんをつくった。
 
-Flask を用いた Web UI と、ローカル用途を想定した設計になっている。
+Flask を用いた中二病満載の Web UI と、ローカル用途を想定した設計になっている。
 
 ---
 
 ## 主な機能
 
-- 全文検索（Word / PDF / txt）**
+- 全文検索（Word / PDF / txt）
   - Word（.docx）、PDF、テキストファイルに対応
   - キーワード一致したファイルを一覧表示
 
@@ -21,7 +21,7 @@ Flask を用いた Web UI と、ローカル用途を想定した設計になっ
 
 ---
 
-## 使用技術
+## 使用
 
 - Python
 - Flask
@@ -33,4 +33,16 @@ Flask を用いた Web UI と、ローカル用途を想定した設計になっ
 ---
 
 ## フォルダ構成
+
+smart-explorer/
+├─ app.py # Web版（Flask）
+├─ app_pywebview.py # デスクトップ版（pywebview）
+├─ Dockerfile
+├─ requirements.txt
+├─ templates/
+│ ├─ home.html
+│ ├─ index.html
+│ ├─ extension_sort.html
+│ └─ mkdir_kamoku.html
+
 
